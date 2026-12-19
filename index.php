@@ -18,7 +18,9 @@
   --border: rgba(255,255,255,.09);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -33,7 +35,9 @@ body {
   line-height: 1.6;
 }
 
-button, select { font: inherit; }
+button, select {
+  font: inherit;
+}
 
 .page {
   width: min(100% - 32px, 760px);
@@ -55,7 +59,9 @@ button, select { font: inherit; }
   letter-spacing: -.7px;
 }
 
-.brand span { color: var(--accent); }
+.brand span {
+  color: var(--accent);
+}
 
 .status {
   color: var(--muted);
@@ -73,7 +79,9 @@ button, select { font: inherit; }
   border-radius: 50%;
 }
 
-.hero { text-align: center; }
+.hero {
+  text-align: center;
+}
 
 .eyebrow {
   display: inline-block;
@@ -217,7 +225,9 @@ select:focus {
   margin: 18px 0;
 }
 
-.notice strong { color: var(--text); }
+.notice strong {
+  color: var(--text);
+}
 
 .confirm {
   display: flex;
@@ -226,6 +236,7 @@ select:focus {
   color: var(--muted);
   font-size: 12px;
   margin: 18px 0;
+  cursor: pointer;
 }
 
 .confirm input {
@@ -256,6 +267,11 @@ select:focus {
 .continue-btn:disabled {
   opacity: .4;
   cursor: not-allowed;
+}
+
+.continue-btn.available {
+  background: var(--accent);
+  opacity: 1;
 }
 
 .fine-print {
@@ -303,31 +319,52 @@ footer {
 }
 
 @media (max-width: 540px) {
-  .page { padding-top: 22px; }
-  .header { margin-bottom: 40px; }
-  .offer-panel { padding: 19px; }
-  .steps { grid-template-columns: 1fr; }
+  .page {
+    padding-top: 22px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .offer-panel {
+    padding: 19px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
   .step {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-  .step-number { margin: 0; flex-shrink: 0; }
+
+  .step-number {
+    margin: 0;
+    flex-shrink: 0;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <main class="page">
 
   <header class="header">
     <div class="brand">Offer<span>Access</span></div>
-    <div class="status" id="locationStatus">Checking availability</div>
+    <div class="status" id="locationStatus">
+      Checking availability
+    </div>
   </header>
 
   <section class="hero">
     <span class="eyebrow">Regional offer access</span>
+
     <h1>Find an offer available in your country.</h1>
+
     <p>
       Available promotions and participation requirements can differ
       depending on your location. Check your region below to continue
@@ -336,9 +373,13 @@ footer {
   </section>
 
   <section class="offer-panel">
+
     <div class="panel-top">
       <div class="panel-title">Your regional offer access</div>
-      <div class="country-badge" id="countryBadge">Detecting region...</div>
+
+      <div class="country-badge" id="countryBadge">
+        Detecting region...
+      </div>
     </div>
 
     <p class="description" id="countryDescription">
@@ -348,6 +389,7 @@ footer {
 
     <div class="country-control">
       <label for="countrySelect">Your country</label>
+
       <select id="countrySelect">
         <option value="">Select your country</option>
         <option value="US">United States</option>
@@ -365,6 +407,7 @@ footer {
     </div>
 
     <div class="steps">
+
       <div class="step">
         <div class="step-number">1</div>
         <div>
@@ -388,25 +431,32 @@ footer {
           <span>Follow the instructions shown by the offer provider.</span>
         </div>
       </div>
+
     </div>
 
     <div class="notice">
       <strong>Before continuing:</strong>
-      Offers may involve a registration, survey, app installation,
-      purchase, or another action. Requirements vary. Review the
+      Offers may involve registration, surveys, app installation,
+      purchases, or another action. Requirements vary. Review the
       provider's terms, eligibility rules, and any costs before
       participating.
     </div>
 
     <label class="confirm">
       <input type="checkbox" id="understand">
+
       <span>
         I understand that the offer provider sets the requirements
         and that availability and eligibility may vary by country.
       </span>
     </label>
 
-    <button class="continue-btn" id="continueBtn" disabled>
+    <button
+      class="continue-btn"
+      id="continueBtn"
+      type="button"
+      disabled
+    >
       Continue to available offer →
     </button>
 
@@ -414,24 +464,30 @@ footer {
       You will leave this page and visit an external offer provider.
       OfferAccess does not control the provider's eligibility decisions.
     </p>
+
   </section>
 
   <section class="info-section">
+
     <h2>How offer completion works</h2>
+
     <p>
       Some promotional campaigns are available only in selected
       countries. The partner page explains what action is required,
       who can participate, and how completion is verified.
     </p>
+
     <p>
-      For a successful participation, use accurate information,
+      For successful participation, use accurate information,
       meet the stated eligibility requirements, and complete the
       requested action as described by the provider. Do not submit
       duplicate or false information.
     </p>
+
   </section>
 
   <section class="info-section">
+
     <h2>Common questions</h2>
 
     <div class="faq">
@@ -457,6 +513,7 @@ footer {
         provider can verify whether its requirements were satisfied.
       </p>
     </div>
+
   </section>
 
   <footer>
@@ -468,16 +525,17 @@ footer {
 </main>
 
 <script>
+
+/* =========================================
+   SMARTLINK CONFIGURATION
+========================================= */
+
 /*
-  IMPORTANT:
-  Replace each placeholder with the actual SmartLink or offer URL
-  assigned to that country.
+  Replace the placeholders with your actual URLs.
 
-  If you have only ONE Monetag SmartLink, put it in DEFAULT_SMARTLINK.
-  Monetag can then handle its own geographic offer selection.
-
-  Do not put a URL here that you have not been assigned or authorised
-  to use.
+  If you use only one Monetag SmartLink, enter it as
+  DEFAULT_SMARTLINK. It will be used for countries without
+  a separately configured country URL.
 */
 
 const DEFAULT_SMARTLINK = "PASTE_YOUR_DEFAULT_SMARTLINK_HERE";
@@ -495,6 +553,11 @@ const COUNTRY_LINKS = {
   FR: "PASTE_FRANCE_SMARTLINK_HERE"
 };
 
+
+/* =========================================
+   COUNTRY NAMES
+========================================= */
+
 const COUNTRY_NAMES = {
   US: "United States",
   GB: "United Kingdom",
@@ -509,29 +572,64 @@ const COUNTRY_NAMES = {
   OTHER: "Other country"
 };
 
-const countrySelect = document.getElementById("countrySelect");
-const countryBadge = document.getElementById("countryBadge");
-const countryDescription = document.getElementById("countryDescription");
-const locationStatus = document.getElementById("locationStatus");
-const continueBtn = document.getElementById("continueBtn");
-const understand = document.getElementById("understand");
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const countrySelect =
+  document.getElementById("countrySelect");
+
+const countryBadge =
+  document.getElementById("countryBadge");
+
+const countryDescription =
+  document.getElementById("countryDescription");
+
+const locationStatus =
+  document.getElementById("locationStatus");
+
+const continueBtn =
+  document.getElementById("continueBtn");
+
+const understand =
+  document.getElementById("understand");
+
+
+/* =========================================
+   STATE
+========================================= */
 
 let selectedCountry = "";
-let detectedCountry = "";
+
+
+/* =========================================
+   VALIDATE SMARTLINK
+========================================= */
 
 function isConfigured(url) {
-  return typeof url === "string" &&
-         /^https:\/\/.+/i.test(url) &&
-         !url.includes("PASTE_");
+  return (
+    typeof url === "string" &&
+    /^https:\/\/.+/i.test(url) &&
+    !url.includes("PASTE_")
+  );
 }
 
+
+/* =========================================
+   GET COUNTRY SMARTLINK
+========================================= */
+
 function getDestination(country) {
+
   const countryUrl = COUNTRY_LINKS[country];
 
+  // Use country-specific SmartLink when configured.
   if (isConfigured(countryUrl)) {
     return countryUrl;
   }
 
+  // Otherwise use the default SmartLink.
   if (isConfigured(DEFAULT_SMARTLINK)) {
     return DEFAULT_SMARTLINK;
   }
@@ -539,7 +637,46 @@ function getDestination(country) {
   return "";
 }
 
+
+/* =========================================
+   UPDATE BUTTON
+========================================= */
+
+function updateButton() {
+
+  const destination = getDestination(selectedCountry);
+
+  if (!destination) {
+
+    continueBtn.textContent = "Offer currently unavailable";
+    continueBtn.disabled = true;
+    continueBtn.classList.remove("available");
+
+    return;
+  }
+
+  if (understand.checked) {
+
+    continueBtn.textContent = "Offer available →";
+    continueBtn.disabled = false;
+    continueBtn.classList.add("available");
+
+  } else {
+
+    continueBtn.textContent = "Continue to available offer →";
+    continueBtn.disabled = true;
+    continueBtn.classList.remove("available");
+
+  }
+}
+
+
+/* =========================================
+   UPDATE COUNTRY DISPLAY
+========================================= */
+
 function updatePage(country, manuallySelected = false) {
+
   selectedCountry = country;
 
   const name = COUNTRY_NAMES[country] || "Other country";
@@ -548,94 +685,153 @@ function updatePage(country, manuallySelected = false) {
   countryBadge.textContent = name;
 
   if (destination) {
+
     countryDescription.textContent =
-      "Your selected region has a configured offer destination. " +
+      "An offer destination is configured for your selected region. " +
       "Review the participation requirements before continuing.";
 
-    continueBtn.textContent = "Continue to available offer →";
   } else {
+
     countryDescription.textContent =
       "There is currently no offer URL configured for this country. " +
       "Please check again later.";
 
-    continueBtn.textContent = "Offer currently unavailable";
   }
 
-  continueBtn.disabled = !(destination && understand.checked);
+  updateButton();
 
   if (manuallySelected) {
     locationStatus.textContent = "Country selected manually";
   }
 }
 
+
+/* =========================================
+   COUNTRY SELECTION
+========================================= */
+
+countrySelect.addEventListener("change", function () {
+
+  if (!this.value) return;
+
+  updatePage(this.value, true);
+
+});
+
+
+/* =========================================
+   CHECKBOX
+========================================= */
+
+understand.addEventListener("change", function () {
+
+  updateButton();
+
+});
+
+
+/* =========================================
+   OPEN SMARTLINK IN NEW TAB
+========================================= */
+
+continueBtn.addEventListener("click", function () {
+
+  const destination = getDestination(selectedCountry);
+
+  if (!destination || !understand.checked) {
+    return;
+  }
+
+  // Open the SmartLink in a new tab.
+  window.open(destination, "_blank", "noopener,noreferrer");
+
+});
+
+
+/* =========================================
+   AUTOMATIC COUNTRY DETECTION
+========================================= */
+
 async function detectCountry() {
+
   locationStatus.textContent = "Checking your region...";
 
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 5000);
+
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
 
-    const response = await fetch("https://ipapi.co/json/", {
-      method: "GET",
-      headers: { "Accept": "application/json" },
-      signal: controller.signal
-    });
-
-    clearTimeout(timeout);
+    const response = await fetch(
+      "https://ipapi.co/json/",
+      {
+        method: "GET",
+        headers: {
+          "Accept": "application/json"
+        },
+        signal: controller.signal
+      }
+    );
 
     if (!response.ok) {
       throw new Error("Location lookup failed");
     }
 
     const data = await response.json();
-    const code = String(data.country_code || "").toUpperCase();
+
+    const code = String(
+      data.country_code || ""
+    ).toUpperCase();
 
     if (!code || code.length !== 2) {
       throw new Error("Country not detected");
     }
 
-    detectedCountry = code;
-
     const supported = Object.prototype.hasOwnProperty.call(
-      COUNTRY_NAMES, code
+      COUNTRY_NAMES,
+      code
     );
 
     const finalCountry = supported ? code : "OTHER";
 
     countrySelect.value = finalCountry;
+
     updatePage(finalCountry);
 
     locationStatus.textContent =
-      "Region detected: " + (COUNTRY_NAMES[finalCountry] || "Other");
+      "Region detected: " +
+      (COUNTRY_NAMES[finalCountry] || "Other");
 
   } catch (error) {
-    locationStatus.textContent = "Select your country manually";
-    countryBadge.textContent = "Select a country";
+
+    locationStatus.textContent =
+      "Select your country manually";
+
+    countryBadge.textContent =
+      "Select a country";
+
     countryDescription.textContent =
       "Automatic country detection was unavailable. " +
       "Choose your country from the selector to check offer availability.";
+
+  } finally {
+
+    clearTimeout(timeout);
+
   }
+
 }
 
-countrySelect.addEventListener("change", function () {
-  if (!this.value) return;
-  updatePage(this.value, true);
-});
 
-understand.addEventListener("change", function () {
-  const destination = getDestination(selectedCountry);
-  continueBtn.disabled = !(destination && this.checked);
-});
-
-continueBtn.addEventListener("click", function () {
-  const destination = getDestination(selectedCountry);
-
-  if (!destination || !understand.checked) return;
-
-  window.location.assign(destination);
-});
+/* =========================================
+   START
+========================================= */
 
 detectCountry();
+
 </script>
+
 </body>
 </html>
