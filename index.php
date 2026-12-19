@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 
-<title>Offers Available in Your Region</title>
+<title>Offers Available Worldwide</title>
 
 <style>
 :root {
@@ -36,7 +36,7 @@ body {
   line-height: 1.6;
 }
 
-button, select {
+button {
   font: inherit;
 }
 
@@ -78,6 +78,7 @@ button, select {
   height: 8px;
   background: var(--accent);
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .hero {
@@ -151,31 +152,6 @@ h1 {
   margin: 12px 0 20px;
 }
 
-.country-control {
-  margin-bottom: 20px;
-}
-
-.country-control label {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 7px;
-}
-
-select {
-  width: 100%;
-  padding: 13px 14px;
-  color: var(--text);
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  outline: none;
-}
-
-select:focus {
-  border-color: var(--accent);
-}
-
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -246,6 +222,7 @@ select:focus {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .continue-btn {
@@ -258,7 +235,7 @@ select:focus {
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  transition: transform .2s, opacity .2s;
+  transition: transform .2s, opacity .2s, background .2s;
 }
 
 .continue-btn:hover:not(:disabled) {
@@ -355,23 +332,31 @@ footer {
 <main class="page">
 
   <header class="header">
-    <div class="brand">Offer<span>Access</span></div>
+
+    <div class="brand">
+      Offer<span>Access</span>
+    </div>
 
     <div class="status" id="locationStatus">
-      Checking availability
+      Checking your region
     </div>
+
   </header>
 
   <section class="hero">
 
-    <span class="eyebrow">Regional offer access</span>
+    <span class="eyebrow">
+      Worldwide offer access
+    </span>
 
-    <h1>Find an offer available in your country.</h1>
+    <h1>
+      Find an offer available in your country.
+    </h1>
 
     <p>
-      Discover promotional opportunities available to visitors
-      around the world. Select your region to access the relevant
-      offer destination and review its participation requirements.
+      Explore promotional opportunities available to visitors
+      around the world. Your region helps us direct you to
+      the appropriate offer destination.
     </p>
 
   </section>
@@ -391,37 +376,9 @@ footer {
     </div>
 
     <p class="description" id="countryDescription">
-      We're identifying your region to show the appropriate
+      We're identifying your region to select the appropriate
       offer destination.
     </p>
-
-    <div class="country-control">
-
-      <label for="countrySelect">
-        Your country
-      </label>
-
-      <select id="countrySelect">
-
-        <option value="">
-          Select your country
-        </option>
-
-        <option value="US">United States</option>
-        <option value="GB">United Kingdom</option>
-        <option value="CA">Canada</option>
-        <option value="AU">Australia</option>
-        <option value="NG">Nigeria</option>
-        <option value="NZ">New Zealand</option>
-        <option value="ZA">South Africa</option>
-        <option value="IE">Ireland</option>
-        <option value="DE">Germany</option>
-        <option value="FR">France</option>
-        <option value="OTHER">Other country</option>
-
-      </select>
-
-    </div>
 
     <div class="steps">
 
@@ -431,6 +388,7 @@ footer {
 
         <div>
           <strong>Explore the offer</strong>
+
           <span>
             View the available promotion and its requirements.
           </span>
@@ -444,6 +402,7 @@ footer {
 
         <div>
           <strong>Continue</strong>
+
           <span>
             Visit the offer provider's page.
           </span>
@@ -457,6 +416,7 @@ footer {
 
         <div>
           <strong>Complete the offer</strong>
+
           <span>
             Follow the provider's participation instructions.
           </span>
@@ -486,7 +446,7 @@ footer {
 
       <span>
         I understand that the offer provider sets the requirements
-        and that availability and eligibility may vary by country.
+        and that eligibility and participation conditions may vary.
       </span>
 
     </label>
@@ -580,74 +540,29 @@ footer {
 ========================================= */
 
 /*
-  Add your actual Monetag SmartLink URLs below.
+  REQUIRED:
+  Paste your actual Monetag SmartLink into DEFAULT_SMARTLINK.
 
-  DEFAULT_SMARTLINK:
-  Used as the fallback destination for every country.
+  This default link works for visitors from ALL countries.
 
-  COUNTRY_LINKS:
-  If a country has its own SmartLink, that link takes priority.
-  If it does not, DEFAULT_SMARTLINK is used automatically.
+  Optional:
+  Add country-specific SmartLinks using their two-letter
+  ISO country codes in COUNTRY_LINKS.
 
-  You can use one SmartLink for all countries or configure
-  different SmartLinks for individual countries.
+  Any country without a specific link automatically uses
+  DEFAULT_SMARTLINK.
 */
 
 const DEFAULT_SMARTLINK =
-  "PASTE_YOUR_DEFAULT_SMARTLINK_HERE";
+  "PASTE_YOUR_REAL_MONETAG_SMARTLINK_HERE";
 
 const COUNTRY_LINKS = {
 
-  US: "PASTE_US_SMARTLINK_HERE",
-
-  GB: "PASTE_UK_SMARTLINK_HERE",
-
-  CA: "PASTE_CANADA_SMARTLINK_HERE",
-
-  AU: "PASTE_AUSTRALIA_SMARTLINK_HERE",
-
-  NG: "PASTE_NIGERIA_SMARTLINK_HERE",
-
-  NZ: "PASTE_NEW_ZEALAND_SMARTLINK_HERE",
-
-  ZA: "PASTE_SOUTH_AFRICA_SMARTLINK_HERE",
-
-  IE: "PASTE_IRELAND_SMARTLINK_HERE",
-
-  DE: "PASTE_GERMANY_SMARTLINK_HERE",
-
-  FR: "PASTE_FRANCE_SMARTLINK_HERE"
-
-};
-
-
-/* =========================================
-   COUNTRY NAMES
-========================================= */
-
-const COUNTRY_NAMES = {
-
-  US: "United States",
-
-  GB: "United Kingdom",
-
-  CA: "Canada",
-
-  AU: "Australia",
-
-  NG: "Nigeria",
-
-  NZ: "New Zealand",
-
-  ZA: "South Africa",
-
-  IE: "Ireland",
-
-  DE: "Germany",
-
-  FR: "France",
-
-  OTHER: "Other country"
+  // Examples:
+  // US: "https://your-us-smartlink.com",
+  // GB: "https://your-uk-smartlink.com",
+  // NG: "https://your-ng-smartlink.com",
+  // DE: "https://your-de-smartlink.com"
 
 };
 
@@ -655,9 +570,6 @@ const COUNTRY_NAMES = {
 /* =========================================
    ELEMENTS
 ========================================= */
-
-const countrySelect =
-  document.getElementById("countrySelect");
 
 const countryBadge =
   document.getElementById("countryBadge");
@@ -676,46 +588,62 @@ const understand =
 
 
 /* =========================================
-   STATE
+   COUNTRY STATE
 ========================================= */
 
-let selectedCountry = "";
+// Default country is worldwide.
+// Country detection can update this later.
+let selectedCountry = "OTHER";
 
 
 /* =========================================
-   CHECK SMARTLINK CONFIGURATION
+   GET COUNTRY NAME
 ========================================= */
 
-function isConfigured(url) {
+function getCountryName(countryCode) {
 
-  return (
-    typeof url === "string" &&
-    /^https:\/\/.+/i.test(url.trim()) &&
-    !url.includes("PASTE_")
-  );
+  if (!countryCode || countryCode === "OTHER") {
+    return "Worldwide";
+  }
+
+  try {
+
+    const displayNames = new Intl.DisplayNames(
+      ["en"],
+      { type: "region" }
+    );
+
+    return displayNames.of(countryCode) || countryCode;
+
+  } catch (error) {
+
+    return countryCode;
+
+  }
 
 }
 
 
 /* =========================================
-   GET SMARTLINK FOR COUNTRY
+   GET SMARTLINK
 ========================================= */
 
-function getDestination(country) {
+function getDestination(countryCode) {
 
-  const countryUrl = COUNTRY_LINKS[country];
+  // First check for a country-specific link.
+  const countryLink = COUNTRY_LINKS[countryCode];
 
-  // Prefer the country-specific SmartLink.
-  if (isConfigured(countryUrl)) {
-    return countryUrl.trim();
+  if (
+    typeof countryLink === "string" &&
+    countryLink.trim() !== ""
+  ) {
+
+    return countryLink.trim();
+
   }
 
-  // Use the default SmartLink for all other countries.
-  if (isConfigured(DEFAULT_SMARTLINK)) {
-    return DEFAULT_SMARTLINK.trim();
-  }
-
-  return "";
+  // All other countries use the default SmartLink.
+  return DEFAULT_SMARTLINK.trim();
 
 }
 
@@ -724,11 +652,17 @@ function getDestination(country) {
    UPDATE BUTTON
 ========================================= */
 
+/*
+  IMPORTANT:
+  The button state depends ONLY on the checkbox.
+
+  Country detection does not control whether the
+  visitor can enable the button.
+*/
+
 function updateButton() {
 
-  const destination = getDestination(selectedCountry);
-
-  if (understand.checked && destination) {
+  if (understand.checked) {
 
     continueBtn.textContent = "Offer available →";
 
@@ -751,49 +685,26 @@ function updateButton() {
 
 
 /* =========================================
-   UPDATE COUNTRY INFORMATION
+   UPDATE COUNTRY DISPLAY
 ========================================= */
 
-function updatePage(country, manuallySelected = false) {
+function updateCountry(countryCode) {
 
-  selectedCountry = country;
+  selectedCountry = countryCode || "OTHER";
 
-  const name =
-    COUNTRY_NAMES[country] || "Other country";
+  const countryName = getCountryName(selectedCountry);
 
-  countryBadge.textContent = name;
+  countryBadge.textContent = countryName;
 
   countryDescription.textContent =
-    "We've selected the offer destination for your region. " +
-    "Review the participation requirements before continuing.";
-
-  updateButton();
-
-  if (manuallySelected) {
-
-    locationStatus.textContent =
-      "Country selected manually";
-
-  }
+    "Your region has been identified. Continue to explore " +
+    "the promotional offer available through our offer partner.";
 
 }
 
 
 /* =========================================
-   COUNTRY SELECTION
-========================================= */
-
-countrySelect.addEventListener("change", function () {
-
-  if (!this.value) return;
-
-  updatePage(this.value, true);
-
-});
-
-
-/* =========================================
-   CHECKBOX INTERACTION
+   CHECKBOX EVENT
 ========================================= */
 
 understand.addEventListener("change", function () {
@@ -809,25 +720,62 @@ understand.addEventListener("change", function () {
 
 continueBtn.addEventListener("click", function () {
 
-  const destination =
-    getDestination(selectedCountry);
-
-  if (!destination || !understand.checked) {
+  if (!understand.checked) {
     return;
   }
 
-  // Open the SmartLink in a separate browser tab.
-  window.open(
-    destination,
-    "_blank",
-    "noopener,noreferrer"
+  const destination = getDestination(selectedCountry);
+
+  let parsedURL;
+
+  try {
+
+    parsedURL = new URL(destination);
+
+  } catch (error) {
+
+    alert(
+      "Please enter your actual Monetag SmartLink in the DEFAULT_SMARTLINK setting."
+    );
+
+    return;
+
+  }
+
+  if (
+    parsedURL.protocol !== "https:" &&
+    parsedURL.protocol !== "http:"
+  ) {
+
+    alert("Please enter a valid SmartLink URL.");
+
+    return;
+
+  }
+
+  /*
+    Open synchronously inside the click event.
+    This helps avoid browser popup blocking.
+  */
+
+  const newTab = window.open(
+    parsedURL.href,
+    "_blank"
   );
+
+  if (!newTab) {
+
+    alert(
+      "Your browser blocked the new tab. Please allow pop-ups for this website and try again."
+    );
+
+  }
 
 });
 
 
 /* =========================================
-   AUTOMATIC COUNTRY DETECTION
+   DETECT VISITOR COUNTRY
 ========================================= */
 
 async function detectCountry() {
@@ -841,7 +789,7 @@ async function detectCountry() {
 
     controller.abort();
 
-  }, 5000);
+  }, 6000);
 
   try {
 
@@ -860,54 +808,48 @@ async function detectCountry() {
 
     if (!response.ok) {
 
-      throw new Error("Country lookup failed");
+      throw new Error("Country detection failed");
 
     }
 
     const data = await response.json();
 
-    const code = String(
+    const countryCode = String(
       data.country_code || ""
     ).toUpperCase();
 
-    if (!code || code.length !== 2) {
+    /*
+      Any valid two-letter country code is accepted.
+      No fixed country whitelist is used.
+    */
 
-      throw new Error("Invalid country response");
+    if (!/^[A-Z]{2}$/.test(countryCode)) {
+
+      throw new Error("Invalid country code");
 
     }
 
-    const supported =
-      Object.prototype.hasOwnProperty.call(
-        COUNTRY_NAMES,
-        code
-      );
-
-    const finalCountry =
-      supported ? code : "OTHER";
-
-    countrySelect.value = finalCountry;
-
-    updatePage(finalCountry);
+    updateCountry(countryCode);
 
     locationStatus.textContent =
-      "Region detected: " +
-      (COUNTRY_NAMES[finalCountry] || "Other");
+      "Region detected: " + getCountryName(countryCode);
 
   } catch (error) {
 
     /*
-      If automatic detection fails, visitors can still
-      select their country manually.
-
-      The default SmartLink is used as the fallback.
+      If country detection fails, the visitor still
+      gets access through the default SmartLink.
     */
 
-    countrySelect.value = "OTHER";
+    selectedCountry = "OTHER";
 
-    updatePage("OTHER");
+    countryBadge.textContent = "Worldwide";
+
+    countryDescription.textContent =
+      "Continue to explore the available promotional offer.";
 
     locationStatus.textContent =
-      "Select your country or continue with default region";
+      "Worldwide offer access";
 
   } finally {
 
@@ -922,6 +864,10 @@ async function detectCountry() {
    INITIALIZE
 ========================================= */
 
+// Set the initial checkbox/button state immediately.
+updateButton();
+
+// Detect country in the background.
 detectCountry();
 
 </script>
