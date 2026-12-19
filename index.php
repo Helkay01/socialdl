@@ -3,1669 +3,639 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101828">
-<meta name="description" content="Discover useful digital resources, practical guides, tools and selected partner offers.">
-<title>Discover More | Resources & Digital Picks</title>
+<meta name="theme-color" content="#101827">
+<title>Offers Available in Your Region</title>
 
 <style>
 :root {
-  --bg: #f5f7fb;
-  --surface: #ffffff;
-  --text: #182230;
-  --muted: #667085;
-  --primary: #635bff;
-  --primary-dark: #5047e5;
-  --border: #e7eaf0;
-  --green: #15966a;
-  --shadow: 0 12px 40px rgba(16,24,40,.06);
-  --radius: 20px;
+  --bg: #0b1220;
+  --panel: #131e30;
+  --panel2: #1a2940;
+  --text: #f4f7fb;
+  --muted: #a8b5c8;
+  --accent: #65e0b4;
+  --accent-dark: #102c29;
+  --border: rgba(255,255,255,.09);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(42,111,133,.22), transparent 35%),
+    radial-gradient(circle at 0% 50%, rgba(55,82,145,.16), transparent 35%),
+    var(--bg);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.6;
 }
 
-a {
-  color: inherit;
-}
+button, select { font: inherit; }
 
-button, select {
-  font: inherit;
+.page {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 32px 0 55px;
 }
-
-.container {
-  width: min(1120px, calc(100% - 36px));
-  margin: auto;
-}
-
-/* Header */
 
 .header {
-  background: rgba(255,255,255,.92);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  backdrop-filter: blur(14px);
-}
-
-.nav {
-  height: 72px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
+  margin-bottom: 55px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.brand {
   font-size: 19px;
-  font-weight: 850;
+  font-weight: 800;
   letter-spacing: -.7px;
 }
 
-.logo-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--primary);
-  color: white;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-}
+.brand span { color: var(--accent); }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.region {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  background: #f6f7fb;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  font-size: 12px;
+.status {
   color: var(--muted);
-}
-
-.region select {
-  max-width: 125px;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: var(--text);
   font-size: 12px;
-}
-
-/* Hero */
-
-.hero {
-  padding: 76px 0 58px;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(99,91,255,.12), transparent 30%),
-    radial-gradient(circle at 10% 90%, rgba(56,189,248,.09), transparent 30%),
-    var(--bg);
-}
-
-.hero-content {
-  max-width: 760px;
-  margin: auto;
-  text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  background: #eeedff;
-  color: #5146d8;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.hero { text-align: center; }
+
+.eyebrow {
+  display: inline-block;
   padding: 7px 13px;
+  border: 1px solid rgba(101,224,180,.25);
+  background: rgba(101,224,180,.08);
+  color: var(--accent);
   border-radius: 30px;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: .5px;
   text-transform: uppercase;
 }
 
-.hero h1 {
-  margin: 22px 0 17px;
-  font-size: clamp(36px, 6vw, 64px);
+h1 {
+  font-size: clamp(34px, 7vw, 54px);
   line-height: 1.08;
-  letter-spacing: -2.7px;
-  font-weight: 850;
+  letter-spacing: -2px;
+  margin: 20px auto 15px;
+  max-width: 650px;
 }
 
-.hero h1 span {
-  color: var(--primary);
-}
-
-.hero-description {
-  max-width: 600px;
-  margin: auto;
+.hero p {
   color: var(--muted);
-  font-size: 17px;
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 16px;
 }
 
-.hero-actions {
+.offer-panel {
+  margin: 35px auto 0;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--panel), #101a2a);
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  text-align: left;
+}
+
+.panel-top {
   display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 29px;
-}
-
-.btn {
-  display: inline-flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border: 0;
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 12px;
-  padding: 13px 21px;
-  font-weight: 750;
-  transition: .2s ease;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
-.btn:hover {
+.panel-title {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.country-badge {
+  color: var(--accent);
+  background: rgba(101,224,180,.09);
+  border: 1px solid rgba(101,224,180,.2);
+  border-radius: 25px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 20px;
+}
+
+.country-control {
+  margin-bottom: 20px;
+}
+
+.country-control label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+select {
+  width: 100%;
+  padding: 13px 14px;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--accent);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.step {
+  padding: 15px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border);
+}
+
+.step-number {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.step strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.step span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.notice {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  color: var(--muted);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.notice strong { color: var(--text); }
+
+.confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+.confirm input {
+  accent-color: var(--accent);
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.continue-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  padding: 16px 20px;
+  color: #092018;
+  background: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+
+.continue-btn:hover:not(:disabled) {
   transform: translateY(-2px);
 }
 
-.btn-primary {
-  color: white;
-  background: var(--primary);
-  box-shadow: 0 8px 22px rgba(99,91,255,.22);
+.continue-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
 
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn-light {
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.hero-note {
-  margin-top: 19px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Trust strip */
-
-.trust-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  padding: 22px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin-top: -1px;
-}
-
-.trust-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.trust-icon {
-  width: 35px;
-  height: 35px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  background: #f0efff;
-  color: var(--primary);
-  font-size: 17px;
-}
-
-/* Main sections */
-
-.section {
-  padding: 66px 0;
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 26px;
-}
-
-.section-heading h2 {
-  font-size: clamp(25px, 4vw, 34px);
-  margin: 0;
-  letter-spacing: -1px;
-}
-
-.section-heading p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 19px;
-}
-
-.resource-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: var(--radius);
-  transition: .2s ease;
-  box-shadow: 0 5px 20px rgba(16,24,40,.025);
-}
-
-.resource-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-}
-
-.card-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  background: #efeeff;
-  border-radius: 14px;
-  font-size: 23px;
-}
-
-.resource-card h3 {
-  margin: 19px 0 8px;
-  font-size: 18px;
-}
-
-.resource-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0 0 17px;
-}
-
-.text-link {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* Interactive discovery */
-
-.discovery {
-  background: #101828;
-  color: white;
-  padding: 48px;
-  border-radius: 25px;
-  position: relative;
-  overflow: hidden;
-}
-
-.discovery::after {
-  content: "";
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  right: -90px;
-  top: -130px;
-  background: rgba(99,91,255,.25);
-  border-radius: 50%;
-  filter: blur(20px);
-  pointer-events: none;
-}
-
-.discovery h2 {
-  font-size: clamp(25px, 4vw, 34px);
-  margin: 0 0 10px;
-  letter-spacing: -1px;
-  position: relative;
-}
-
-.discovery > p {
-  color: #b5bfd0;
-  font-size: 14px;
-  max-width: 600px;
-}
-
-.question {
-  margin-top: 28px;
-  font-weight: 750;
-  font-size: 15px;
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 13px;
-}
-
-.choice {
-  background: rgba(255,255,255,.07);
-  color: white;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 30px;
-  padding: 10px 16px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.choice:hover,
-.choice.active {
-  background: var(--primary);
-  border-color: var(--primary);
-}
-
-.discovery-result {
-  margin-top: 22px;
-  padding: 16px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.13);
-  display: none;
-  font-size: 13px;
-  color: #e1e7f0;
-}
-
-.discovery-result.visible {
-  display: block;
-}
-
-/* Sponsored offers */
-
-.offer-section {
-  padding: 65px 0;
-}
-
-.offer-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 35px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 30px;
-  box-shadow: var(--shadow);
-}
-
-.offer-label {
-  display: inline-block;
-  color: #147d58;
-  background: #e9f8f1;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-}
-
-.offer-card h2 {
-  font-size: clamp(23px, 4vw, 31px);
-  letter-spacing: -1px;
-  margin: 13px 0 8px;
-}
-
-.offer-card p {
-  max-width: 620px;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
-}
-
-.offer-action {
+.fine-print {
+  color: #8290a5;
   text-align: center;
-  min-width: 210px;
-}
-
-.offer-action .btn {
-  width: 100%;
-}
-
-.offer-action small {
-  display: block;
-  margin-top: 10px;
   font-size: 11px;
-  color: var(--muted);
+  margin: 12px 0 0;
 }
 
-/* Country information */
-
-.location-card {
-  margin-top: 25px;
-  padding: 18px 20px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.location-info {
-  font-size: 13px;
-}
-
-.location-info strong {
-  display: block;
-}
-
-.location-info span {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.status {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 750;
-}
-
-/* FAQ */
-
-.faq-list {
-  display: grid;
-  gap: 10px;
-}
-
-.faq-item {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.faq-question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 17px 20px;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.faq-answer {
-  padding: 0 20px 18px;
-  color: var(--muted);
-  font-size: 13px;
-  display: none;
-}
-
-.faq-item.open .faq-answer {
-  display: block;
-}
-
-.faq-item.open .faq-toggle {
-  transform: rotate(45deg);
-}
-
-.faq-toggle {
-  transition: .2s;
-  font-size: 20px;
-}
-
-/* Footer */
-
-.footer {
+.info-section {
   margin-top: 35px;
-  background: #101828;
-  color: white;
-  padding: 40px 0;
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
+.info-section h2 {
+  font-size: 20px;
+  letter-spacing: -.5px;
 }
 
-.footer p {
-  max-width: 500px;
-  color: #aab4c4;
-  font-size: 12px;
+.info-section p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 17px;
-  align-items: center;
+.faq {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
 }
 
-.footer-links a {
-  font-size: 12px;
-  color: #d4d9e2;
-  text-decoration: none;
+.faq strong {
+  font-size: 14px;
 }
 
-.copyright {
-  margin-top: 25px;
+.faq p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 35px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.12);
-  color: #8994a6;
+  color: #8290a5;
   font-size: 11px;
+  text-align: center;
 }
 
-/* Responsive */
-
-@media(max-width: 760px) {
-  .hero {
-    padding: 60px 0 45px;
+@media (max-width: 540px) {
+  .page { padding-top: 22px; }
+  .header { margin-bottom: 40px; }
+  .offer-panel { padding: 19px; }
+  .steps { grid-template-columns: 1fr; }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-
-  .resource-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .offer-card {
-    grid-template-columns: 1fr;
-    padding: 26px;
-  }
-
-  .offer-action {
-    text-align: left;
-    width: 100%;
-  }
-
-  .offer-action .btn {
-    width: auto;
-  }
-
-  .discovery {
-    padding: 30px 23px;
-  }
-}
-
-@media(max-width: 500px) {
-  .container {
-    width: calc(100% - 26px);
-  }
-
-  .nav {
-    height: 64px;
-  }
-
-  .logo {
-    font-size: 16px;
-  }
-
-  .logo-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .region {
-    padding: 7px 9px;
-  }
-
-  .region select {
-    max-width: 88px;
-  }
-
-  .hero h1 {
-    letter-spacing: -1.8px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-  }
-
-  .trust-strip {
-    grid-template-columns: 1fr;
-    padding: 17px;
-  }
-
-  .trust-item {
-    justify-content: flex-start;
-  }
-
-  .section {
-    padding: 48px 0;
-  }
-
-  .resource-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .resource-card {
-    padding: 21px;
-  }
-
-  .section-heading {
-    display: block;
-  }
-
-  .location-card {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .offer-card {
-    padding: 22px;
-  }
-
-  .footer-content {
-    display: block;
-  }
-
-  .footer-links {
-    margin-top: 20px;
-  }
+  .step-number { margin: 0; flex-shrink: 0; }
 }
 </style>
 </head>
 
 <body>
+<main class="page">
 
-<header class="header">
-  <div class="container nav">
-    <div class="logo">
-      <div class="logo-icon">D</div>
-      Discoverly
+  <header class="header">
+    <div class="brand">Offer<span>Access</span></div>
+    <div class="status" id="locationStatus">Checking availability</div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Regional offer access</span>
+    <h1>Find an offer available in your country.</h1>
+    <p>
+      Available promotions and participation requirements can differ
+      depending on your location. Check your region below to continue
+      to the relevant offer page.
+    </p>
+  </section>
+
+  <section class="offer-panel">
+    <div class="panel-top">
+      <div class="panel-title">Your regional offer access</div>
+      <div class="country-badge" id="countryBadge">Detecting region...</div>
     </div>
 
-    <div class="nav-right">
-      <div class="region">
-        <span id="countryFlag">🌍</span>
-        <select id="countrySelect" aria-label="Select country">
-          <option value="">Detecting...</option>
-        </select>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<section class="hero">
-  <div class="container hero-content">
-    <div class="eyebrow">
-      <span>✦</span>
-      YOUR DIGITAL DISCOVERY SPACE
-    </div>
-
-    <h1>
-      Discover something<br>
-      <span>worth your time.</span>
-    </h1>
-
-    <p class="hero-description" id="heroDescription">
-      Explore practical resources, useful digital tools,
-      interesting guides and selected opportunities
-      in one convenient place.
+    <p class="description" id="countryDescription">
+      We're checking which regional offer destination is configured
+      for your location.
     </p>
 
-    <div class="hero-actions">
-      <a href="#resources" class="btn btn-primary">
-        Explore resources →
-      </a>
-
-      <a href="#discovery" class="btn btn-light">
-        Find your interests
-      </a>
+    <div class="country-control">
+      <label for="countrySelect">Your country</label>
+      <select id="countrySelect">
+        <option value="">Select your country</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+        <option value="CA">Canada</option>
+        <option value="AU">Australia</option>
+        <option value="NG">Nigeria</option>
+        <option value="NZ">New Zealand</option>
+        <option value="ZA">South Africa</option>
+        <option value="IE">Ireland</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+        <option value="OTHER">Other country</option>
+      </select>
     </div>
 
-    <div class="hero-note">
-      Useful information. Independent discovery. Your choice.
-    </div>
-  </div>
-</section>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div>
+          <strong>Check the offer</strong>
+          <span>Review the offer and its eligibility conditions.</span>
+        </div>
+      </div>
 
-<div class="container">
-  <div class="trust-strip">
-    <div class="trust-item">
-      <div class="trust-icon">⌕</div>
-      Curated discoveries
-    </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div>
+          <strong>Continue</strong>
+          <span>Open the partner page for the available offer.</span>
+        </div>
+      </div>
 
-    <div class="trust-item">
-      <div class="trust-icon">◈</div>
-      Practical resources
-    </div>
-
-    <div class="trust-item">
-      <div class="trust-icon">↗</div>
-      Optional opportunities
-    </div>
-  </div>
-</div>
-
-<section class="section" id="resources">
-  <div class="container">
-
-    <div class="section-heading">
-      <div>
-        <h2>Explore our resources</h2>
-        <p>Discover useful information and ideas.</p>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div>
+          <strong>Complete the requirements</strong>
+          <span>Follow the instructions shown by the offer provider.</span>
+        </div>
       </div>
     </div>
 
-    <div class="resource-grid">
-
-      <article class="resource-card">
-        <div class="card-icon">💡</div>
-        <h3>Digital discoveries</h3>
-        <p>
-          Explore interesting digital services,
-          useful websites and practical online tools.
-        </p>
-        <a href="#discovery" class="text-link">
-          Explore more →
-        </a>
-      </article>
-
-      <article class="resource-card">
-        <div class="card-icon">📚</div>
-        <h3>Learning resources</h3>
-        <p>
-          Find ideas, educational resources
-          and information that can expand your knowledge.
-        </p>
-        <a href="#discovery" class="text-link">
-          Discover resources →
-        </a>
-      </article>
-
-      <article class="resource-card">
-        <div class="card-icon">🛠️</div>
-        <h3>Useful tools</h3>
-        <p>
-          Discover digital utilities and services
-          that can make everyday tasks easier.
-        </p>
-        <a href="#discovery" class="text-link">
-          Explore tools →
-        </a>
-      </article>
-
-      <article class="resource-card">
-        <div class="card-icon">🌐</div>
-        <h3>Online opportunities</h3>
-        <p>
-          Explore selected online services
-          and opportunities worth learning about.
-        </p>
-        <a href="#sponsored" class="text-link">
-          View opportunities →
-        </a>
-      </article>
-
-      <article class="resource-card">
-        <div class="card-icon">📱</div>
-        <h3>Mobile resources</h3>
-        <p>
-          Discover mobile-friendly resources,
-          services and useful applications.
-        </p>
-        <a href="#discovery" class="text-link">
-          Learn more →
-        </a>
-      </article>
-
-      <article class="resource-card">
-        <div class="card-icon">🔎</div>
-        <h3>Something new</h3>
-        <p>
-          Browse interesting discoveries
-          and explore services you may not know about.
-        </p>
-        <a href="#sponsored" class="text-link">
-          Start discovering →
-        </a>
-      </article>
-
+    <div class="notice">
+      <strong>Before continuing:</strong>
+      Offers may involve a registration, survey, app installation,
+      purchase, or another action. Requirements vary. Review the
+      provider's terms, eligibility rules, and any costs before
+      participating.
     </div>
-  </div>
-</section>
 
-<section class="section" id="discovery">
-  <div class="container">
+    <label class="confirm">
+      <input type="checkbox" id="understand">
+      <span>
+        I understand that the offer provider sets the requirements
+        and that availability and eligibility may vary by country.
+      </span>
+    </label>
 
-    <div class="discovery">
-      <h2>What are you interested in?</h2>
+    <button class="continue-btn" id="continueBtn" disabled>
+      Continue to available offer →
+    </button>
 
+    <p class="fine-print">
+      You will leave this page and visit an external offer provider.
+      OfferAccess does not control the provider's eligibility decisions.
+    </p>
+  </section>
+
+  <section class="info-section">
+    <h2>How offer completion works</h2>
+    <p>
+      Some promotional campaigns are available only in selected
+      countries. The partner page explains what action is required,
+      who can participate, and how completion is verified.
+    </p>
+    <p>
+      For a successful participation, use accurate information,
+      meet the stated eligibility requirements, and complete the
+      requested action as described by the provider. Do not submit
+      duplicate or false information.
+    </p>
+  </section>
+
+  <section class="info-section">
+    <h2>Common questions</h2>
+
+    <div class="faq">
+      <strong>Why does my country matter?</strong>
       <p>
-        Choose a topic to explore. We'll show you
-        a relevant suggestion from our discovery categories.
+        Advertisers often run campaigns in selected regions.
+        The available offer and its conditions can differ by country.
       </p>
-
-      <div class="question">
-        Select your interest:
-      </div>
-
-      <div class="choices">
-        <button class="choice" data-interest="technology">
-          Technology
-        </button>
-
-        <button class="choice" data-interest="learning">
-          Learning
-        </button>
-
-        <button class="choice" data-interest="tools">
-          Online tools
-        </button>
-
-        <button class="choice" data-interest="services">
-          Digital services
-        </button>
-      </div>
-
-      <div class="discovery-result" id="discoveryResult"
-           aria-live="polite">
-      </div>
     </div>
 
-  </div>
-</section>
-
-<section class="offer-section" id="sponsored">
-  <div class="container">
-
-    <div class="offer-card">
-      <div>
-        <span class="offer-label">Sponsored opportunities</span>
-
-        <h2 id="offerTitle">
-          Explore selected online offers
-        </h2>
-
-        <p id="offerDescription">
-          Browse services and offers from our advertising
-          partners. Available offers may vary depending
-          on your country, device and eligibility.
-        </p>
-      </div>
-
-      <div class="offer-action">
-        <a
-          id="smartlinkButton"
-          href="YOUR_DEFAULT_MONETAG_SMARTLINK"
-          class="btn btn-primary"
-          target="_blank"
-          rel="nofollow sponsored noopener"
-        >
-          Explore offers →
-        </a>
-
-        <small>External advertising partner</small>
-      </div>
+    <div class="faq">
+      <strong>Why might an offer not be available?</strong>
+      <p>
+        A campaign may have geographic restrictions, eligibility
+        requirements, limited availability, or may have ended.
+      </p>
     </div>
 
-    <div class="location-card">
-      <div class="location-info">
-        <strong id="locationName">Detecting your region...</strong>
-        <span id="locationDetails">
-          Checking regional availability.
-        </span>
-      </div>
-
-      <div class="status" id="locationStatus">
-        DETECTING
-      </div>
+    <div class="faq">
+      <strong>How do I know whether I completed an offer?</strong>
+      <p>
+        Follow the provider's confirmation process. Only the offer
+        provider can verify whether its requirements were satisfied.
+      </p>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <h2>Frequently asked questions</h2>
-        <p>Some useful information before you continue.</p>
-      </div>
-    </div>
-
-    <div class="faq-list">
-
-      <div class="faq-item">
-        <div class="faq-question" tabindex="0" role="button"
-             aria-expanded="false">
-          What can I find on this page?
-          <span class="faq-toggle">+</span>
-        </div>
-        <div class="faq-answer">
-          This page introduces digital resources,
-          useful tools, learning topics and selected
-          sponsored opportunities.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" tabindex="0" role="button"
-             aria-expanded="false">
-          Why do offers vary by country?
-          <span class="faq-toggle">+</span>
-        </div>
-        <div class="faq-answer">
-          Advertising partners may make different offers
-          available depending on geographical location,
-          device and campaign eligibility.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" tabindex="0" role="button"
-             aria-expanded="false">
-          Do I have to open sponsored offers?
-          <span class="faq-toggle">+</span>
-        </div>
-        <div class="faq-answer">
-          No. Sponsored offers are optional.
-          You can continue browsing this page without
-          opening any advertising links.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" tabindex="0" role="button"
-             aria-expanded="false">
-          How is my country detected?
-          <span class="faq-toggle">+</span>
-        </div>
-        <div class="faq-answer">
-          We use an IP geolocation service to estimate
-          your country. This may not always be accurate.
-          You can manually change the displayed country.
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+  <footer>
+    OfferAccess is an independent promotional access page.
+    External offers are operated by third-party providers.
+    Review their privacy policies and terms before participating.
+  </footer>
 
 </main>
 
-<footer class="footer">
-  <div class="container">
-
-    <div class="footer-content">
-      <div>
-        <div class="logo">
-          <div class="logo-icon">D</div>
-          Discoverly
-        </div>
-
-        <p>
-          A digital discovery space for practical
-          resources, information and selected
-          third-party opportunities.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="/p/about-us.html">About</a>
-        <a href="/p/privacy-policy.html">Privacy</a>
-        <a href="/p/contact-us.html">Contact</a>
-      </div>
-    </div>
-
-    <div class="copyright">
-      © <span id="year"></span> Discoverly.
-      All rights reserved. Sponsored links may generate
-      advertising revenue.
-    </div>
-
-  </div>
-</footer>
-
 <script>
-"use strict";
-
-/* ==========================================
-   1. SMARTLINK CONFIGURATION
-========================================== */
-
 /*
-  Replace these example placeholders with your
-  actual Monetag SmartLink URLs.
+  IMPORTANT:
+  Replace each placeholder with the actual SmartLink or offer URL
+  assigned to that country.
 
-  Use the default URL for all countries initially.
+  If you have only ONE Monetag SmartLink, put it in DEFAULT_SMARTLINK.
+  Monetag can then handle its own geographic offer selection.
 
-  Country-specific URLs are optional. If a country
-  has no individual URL, the default URL is used.
-
-  Only assign links that Monetag has authorized
-  for your account and campaign.
+  Do not put a URL here that you have not been assigned or authorised
+  to use.
 */
 
-const SMARTLINK_CONFIG = {
+const DEFAULT_SMARTLINK = "PASTE_YOUR_DEFAULT_SMARTLINK_HERE";
 
-  default: "YOUR_DEFAULT_MONETAG_SMARTLINK",
-
-  countries: {
-
-    "US": "",
-    "GB": "",
-    "CA": "",
-    "AU": "",
-
-    "DE": "",
-    "FR": "",
-    "NL": "",
-    "IT": "",
-    "ES": "",
-    "SE": "",
-    "NO": "",
-    "IE": "",
-
-    "NZ": "",
-    "ZA": "",
-    "NG": "",
-    "GH": "",
-    "KE": ""
-
-  }
-
+const COUNTRY_LINKS = {
+  US: "PASTE_US_SMARTLINK_HERE",
+  GB: "PASTE_UK_SMARTLINK_HERE",
+  CA: "PASTE_CANADA_SMARTLINK_HERE",
+  AU: "PASTE_AUSTRALIA_SMARTLINK_HERE",
+  NG: "PASTE_NIGERIA_SMARTLINK_HERE",
+  NZ: "PASTE_NEW_ZEALAND_SMARTLINK_HERE",
+  ZA: "PASTE_SOUTH_AFRICA_SMARTLINK_HERE",
+  IE: "PASTE_IRELAND_SMARTLINK_HERE",
+  DE: "PASTE_GERMANY_SMARTLINK_HERE",
+  FR: "PASTE_FRANCE_SMARTLINK_HERE"
 };
 
-
-/* ==========================================
-   2. COUNTRY INFORMATION
-========================================== */
-
-const COUNTRY_DATA = {
-
-  US: {
-    name: "United States",
-    flag: "🇺🇸",
-    currency: "USD",
-    description:
-      "Explore useful digital resources, practical tools and selected online opportunities available to visitors in the United States."
-  },
-
-  GB: {
-    name: "United Kingdom",
-    flag: "🇬🇧",
-    currency: "GBP",
-    description:
-      "Discover useful digital resources, interesting services and selected opportunities for visitors in the United Kingdom."
-  },
-
-  CA: {
-    name: "Canada",
-    flag: "🇨🇦",
-    currency: "CAD",
-    description:
-      "Explore practical online tools, digital resources and selected opportunities for visitors in Canada."
-  },
-
-  AU: {
-    name: "Australia",
-    flag: "🇦🇺",
-    currency: "AUD",
-    description:
-      "Discover digital resources, useful services and selected opportunities for visitors in Australia."
-  },
-
-  DE: {
-    name: "Germany",
-    flag: "🇩🇪",
-    currency: "EUR",
-    description:
-      "Explore useful digital resources, practical tools and selected opportunities."
-  },
-
-  FR: {
-    name: "France",
-    flag: "🇫🇷",
-    currency: "EUR",
-    description:
-      "Discover useful digital resources and selected online services."
-  },
-
-  NL: {
-    name: "Netherlands",
-    flag: "🇳🇱",
-    currency: "EUR",
-    description:
-      "Explore digital resources and useful online services."
-  },
-
-  IT: {
-    name: "Italy",
-    flag: "🇮🇹",
-    currency: "EUR",
-    description:
-      "Discover useful digital resources and selected services."
-  },
-
-  ES: {
-    name: "Spain",
-    flag: "🇪🇸",
-    currency: "EUR",
-    description:
-      "Explore online resources and practical digital tools."
-  },
-
-  IE: {
-    name: "Ireland",
-    flag: "🇮🇪",
-    currency: "EUR",
-    description:
-      "Discover useful online resources and digital opportunities."
-  },
-
-  SE: {
-    name: "Sweden",
-    flag: "🇸🇪",
-    currency: "SEK",
-    description:
-      "Explore useful online resources and selected digital services."
-  },
-
-  NO: {
-    name: "Norway",
-    flag: "🇳🇴",
-    currency: "NOK",
-    description:
-      "Discover digital resources and useful online services."
-  },
-
-  NZ: {
-    name: "New Zealand",
-    flag: "🇳🇿",
-    currency: "NZD",
-    description:
-      "Explore practical digital resources and online opportunities."
-  },
-
-  ZA: {
-    name: "South Africa",
-    flag: "🇿🇦",
-    currency: "ZAR",
-    description:
-      "Discover useful resources, digital tools and online services."
-  },
-
-  NG: {
-    name: "Nigeria",
-    flag: "🇳🇬",
-    currency: "NGN",
-    description:
-      "Explore useful digital resources, tools and selected online services."
-  },
-
-  GH: {
-    name: "Ghana",
-    flag: "🇬🇭",
-    currency: "GHS",
-    description:
-      "Discover useful digital resources and selected online services."
-  },
-
-  KE: {
-    name: "Kenya",
-    flag: "🇰🇪",
-    currency: "KES",
-    description:
-      "Explore digital resources, useful tools and selected opportunities."
-  }
-
+const COUNTRY_NAMES = {
+  US: "United States",
+  GB: "United Kingdom",
+  CA: "Canada",
+  AU: "Australia",
+  NG: "Nigeria",
+  NZ: "New Zealand",
+  ZA: "South Africa",
+  IE: "Ireland",
+  DE: "Germany",
+  FR: "France",
+  OTHER: "Other country"
 };
 
+const countrySelect = document.getElementById("countrySelect");
+const countryBadge = document.getElementById("countryBadge");
+const countryDescription = document.getElementById("countryDescription");
+const locationStatus = document.getElementById("locationStatus");
+const continueBtn = document.getElementById("continueBtn");
+const understand = document.getElementById("understand");
 
-/* ==========================================
-   3. COUNTRY DETECTION
-========================================== */
+let selectedCountry = "";
+let detectedCountry = "";
 
-const countrySelect =
-  document.getElementById("countrySelect");
+function isConfigured(url) {
+  return typeof url === "string" &&
+         /^https:\/\/.+/i.test(url) &&
+         !url.includes("PASTE_");
+}
 
-let currentCountry = "US";
-let detectedCountry = null;
+function getDestination(country) {
+  const countryUrl = COUNTRY_LINKS[country];
 
-const fallbackCountry =
-  new Intl.Locale(
-    navigator.language || "en-US"
-  ).region || "US";
+  if (isConfigured(countryUrl)) {
+    return countryUrl;
+  }
 
+  if (isConfigured(DEFAULT_SMARTLINK)) {
+    return DEFAULT_SMARTLINK;
+  }
 
-/*
-  Country detection is based on the visitor's
-  public IP address.
+  return "";
+}
 
-  ipapi.co provides country, city, region and
-  timezone information.
+function updatePage(country, manuallySelected = false) {
+  selectedCountry = country;
 
-  A timeout prevents the page from waiting
-  indefinitely for the external service.
-*/
+  const name = COUNTRY_NAMES[country] || "Other country";
+  const destination = getDestination(country);
+
+  countryBadge.textContent = name;
+
+  if (destination) {
+    countryDescription.textContent =
+      "Your selected region has a configured offer destination. " +
+      "Review the participation requirements before continuing.";
+
+    continueBtn.textContent = "Continue to available offer →";
+  } else {
+    countryDescription.textContent =
+      "There is currently no offer URL configured for this country. " +
+      "Please check again later.";
+
+    continueBtn.textContent = "Offer currently unavailable";
+  }
+
+  continueBtn.disabled = !(destination && understand.checked);
+
+  if (manuallySelected) {
+    locationStatus.textContent = "Country selected manually";
+  }
+}
 
 async function detectCountry() {
-
-  setStatus("DETECTING");
-
-  const controller = new AbortController();
-
-  const timeout = setTimeout(
-    () => controller.abort(),
-    5000
-  );
+  locationStatus.textContent = "Checking your region...";
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
 
-    const response = await fetch(
-      "https://ipapi.co/json/",
-      {
-        method: "GET",
-        signal: controller.signal,
-        headers: {
-          "Accept": "application/json"
-        }
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error("Country lookup failed");
-    }
-
-    const data = await response.json();
-
-    if (
-      !data ||
-      !/^[A-Z]{2}$/.test(data.country_code || "")
-    ) {
-      throw new Error("Invalid country response");
-    }
-
-    detectedCountry = data.country_code;
-
-    currentCountry = detectedCountry;
-
-    updateCountryInterface(
-      detectedCountry,
-      data.city || "",
-      data.region || "",
-      "ip"
-    );
-
-  } catch (error) {
-
-    console.warn(
-      "IP country detection unavailable:",
-      error
-    );
-
-    currentCountry =
-      /^[A-Z]{2}$/.test(fallbackCountry)
-        ? fallbackCountry
-        : "US";
-
-    updateCountryInterface(
-      currentCountry,
-      "",
-      "",
-      "fallback"
-    );
-
-  } finally {
+    const response = await fetch("https://ipapi.co/json/", {
+      method: "GET",
+      headers: { "Accept": "application/json" },
+      signal: controller.signal
+    });
 
     clearTimeout(timeout);
 
-  }
-
-}
-
-
-/* ==========================================
-   4. COUNTRY SELECTOR
-========================================== */
-
-function buildCountrySelector() {
-
-  const countries = Object.keys(COUNTRY_DATA)
-    .sort((a, b) =>
-      COUNTRY_DATA[a].name.localeCompare(
-        COUNTRY_DATA[b].name
-      )
-    );
-
-  countrySelect.innerHTML = "";
-
-  countries.forEach(code => {
-
-    const country = COUNTRY_DATA[code];
-
-    const option = document.createElement("option");
-
-    option.value = code;
-
-    option.textContent =
-      country.flag + " " + country.name;
-
-    countrySelect.appendChild(option);
-
-  });
-
-  countrySelect.addEventListener(
-    "change",
-    function() {
-
-      currentCountry = this.value;
-
-      updateCountryInterface(
-        currentCountry,
-        "",
-        "",
-        "manual"
-      );
-
-    }
-  );
-
-}
-
-
-/* ==========================================
-   5. SMARTLINK SELECTION
-========================================== */
-
-function getSmartLink(countryCode) {
-
-  const countryLink =
-    SMARTLINK_CONFIG.countries[countryCode];
-
-  if (
-    typeof countryLink === "string" &&
-    countryLink.trim() !== ""
-  ) {
-    return countryLink.trim();
-  }
-
-  return SMARTLINK_CONFIG.default;
-
-}
-
-
-function validateSmartLink(url) {
-
-  try {
-
-    const parsed = new URL(url);
-
-    return parsed.protocol === "https:";
-
-  } catch {
-
-    return false;
-
-  }
-
-}
-
-
-/* ==========================================
-   6. UPDATE PAGE BY COUNTRY
-========================================== */
-
-function updateCountryInterface(
-  countryCode,
-  city,
-  region,
-  detectionMethod
-) {
-
-  const country =
-    COUNTRY_DATA[countryCode] || {
-      name: countryCode,
-      flag: "🌍",
-      currency: "",
-      description:
-        "Explore useful digital resources and selected online services."
-    };
-
-  document.documentElement.lang = "en";
-
-  document.getElementById(
-    "countryFlag"
-  ).textContent = country.flag;
-
-  countrySelect.value =
-    COUNTRY_DATA[countryCode]
-      ? countryCode
-      : "";
-
-  document.getElementById(
-    "heroDescription"
-  ).textContent = country.description;
-
-  document.getElementById(
-    "locationName"
-  ).textContent =
-    "Your selected region: " + country.name;
-
-  document.getElementById(
-    "locationDetails"
-  ).textContent =
-    city
-      ? city + (region ? ", " + region : "")
-      : "Regional content selection: " + country.name;
-
-  document.getElementById(
-    "locationStatus"
-  ).textContent =
-    detectionMethod === "ip"
-      ? "IP REGION DETECTED"
-      : detectionMethod === "manual"
-        ? "MANUALLY SELECTED"
-        : "FALLBACK REGION";
-
-  const smartLink = getSmartLink(countryCode);
-
-  const button = document.getElementById(
-    "smartlinkButton"
-  );
-
-  if (validateSmartLink(smartLink)) {
-
-    button.href = smartLink;
-
-    button.style.display = "inline-flex";
-
-    button.setAttribute(
-      "aria-disabled",
-      "false"
-    );
-
-  } else {
-
-    /*
-      Prevent an accidental click before the
-      owner configures a real SmartLink URL.
-    */
-
-    button.removeAttribute("href");
-
-    button.style.display = "inline-flex";
-
-    button.setAttribute(
-      "aria-disabled",
-      "true"
-    );
-
-  }
-
-  button.onclick = function(event) {
-
-    if (!validateSmartLink(getSmartLink(currentCountry))) {
-
-      event.preventDefault();
-
-      alert(
-        "The sponsored offer link has not been configured yet."
-      );
-
+    if (!response.ok) {
+      throw new Error("Location lookup failed");
     }
 
-  };
+    const data = await response.json();
+    const code = String(data.country_code || "").toUpperCase();
 
-  document.getElementById(
-    "offerDescription"
-  ).textContent =
-    "Browse services and offers from our advertising partners. " +
-    "Availability may vary for " + country.name +
-    " depending on advertiser eligibility and device.";
+    if (!code || code.length !== 2) {
+      throw new Error("Country not detected");
+    }
 
-  if (detectionMethod === "ip") {
-    setStatus("REGION READY");
-  } else {
-    setStatus("REGION SELECTED");
-  }
+    detectedCountry = code;
 
-}
-
-
-function setStatus(text) {
-
-  document.getElementById(
-    "locationStatus"
-  ).textContent = text;
-
-}
-
-
-/* ==========================================
-   7. INTEREST SELECTOR
-========================================== */
-
-const interestContent = {
-
-  technology:
-    "Explore technology resources, digital innovations and useful online services.",
-
-  learning:
-    "Discover educational resources, practical guides and opportunities to learn.",
-
-  tools:
-    "Explore useful online tools, digital utilities and services.",
-
-  services:
-    "Discover selected digital services and online resources."
-};
-
-
-document.querySelectorAll(".choice").forEach(button => {
-
-  button.addEventListener("click", function() {
-
-    document.querySelectorAll(".choice").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    this.classList.add("active");
-
-    const interest = this.dataset.interest;
-
-    const result = document.getElementById(
-      "discoveryResult"
+    const supported = Object.prototype.hasOwnProperty.call(
+      COUNTRY_NAMES, code
     );
 
-    result.textContent =
-      interestContent[interest] ||
-      "Explore more digital resources.";
+    const finalCountry = supported ? code : "OTHER";
 
-    result.classList.add("visible");
+    countrySelect.value = finalCountry;
+    updatePage(finalCountry);
 
-  });
+    locationStatus.textContent =
+      "Region detected: " + (COUNTRY_NAMES[finalCountry] || "Other");
 
+  } catch (error) {
+    locationStatus.textContent = "Select your country manually";
+    countryBadge.textContent = "Select a country";
+    countryDescription.textContent =
+      "Automatic country detection was unavailable. " +
+      "Choose your country from the selector to check offer availability.";
+  }
+}
+
+countrySelect.addEventListener("change", function () {
+  if (!this.value) return;
+  updatePage(this.value, true);
 });
 
-
-/* ==========================================
-   8. FAQ INTERACTION
-========================================== */
-
-document.querySelectorAll(".faq-question").forEach(question => {
-
-  function toggleFAQ() {
-
-    const item = question.closest(".faq-item");
-
-    const isOpen = item.classList.toggle("open");
-
-    question.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
-  }
-
-  question.addEventListener("click", toggleFAQ);
-
-  question.addEventListener("keydown", event => {
-
-    if (
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
-
-      event.preventDefault();
-
-      toggleFAQ();
-
-    }
-
-  });
-
+understand.addEventListener("change", function () {
+  const destination = getDestination(selectedCountry);
+  continueBtn.disabled = !(destination && this.checked);
 });
 
+continueBtn.addEventListener("click", function () {
+  const destination = getDestination(selectedCountry);
 
-/* ==========================================
-   9. INITIALIZATION
-========================================== */
+  if (!destination || !understand.checked) return;
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-buildCountrySelector();
+  window.location.assign(destination);
+});
 
 detectCountry();
-
 </script>
-
 </body>
 </html>
